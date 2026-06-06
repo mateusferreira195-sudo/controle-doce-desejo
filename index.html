@@ -1,0 +1,1740 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Controle Doce Desejo Confeitaria</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --wine: #5b0904;
+      --wine-2: #74100a;
+      --cream: #fff0d8;
+      --cream-2: #fff8eb;
+      --pink: #ff4066;
+      --pink-soft: #ffe2e8;
+      --cocoa: #7e3e25;
+      --caramel: #d99145;
+      --mint: #3ca574;
+      --mint-soft: #e9f8ef;
+      --danger: #cc4b43;
+      --danger-soft: #ffe9e6;
+      --ink: #24110e;
+      --muted: #8c6f65;
+      --line: #efd9c7;
+      --card: #fffaf1;
+      --shadow: 0 18px 42px rgba(91, 9, 4, 0.22);
+      --shadow-soft: 0 10px 22px rgba(91, 9, 4, 0.12);
+      --radius: 8px;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background: #ffffff;
+      color: var(--ink);
+      font-family: "Segoe UI", Inter, Arial, sans-serif;
+      letter-spacing: 0;
+    }
+
+    button,
+    input,
+    select {
+      font: inherit;
+    }
+
+    button {
+      border: 0;
+      cursor: pointer;
+    }
+
+    .phone-shell {
+      width: min(100%, 460px);
+      min-height: 100vh;
+      margin: 0 auto;
+      padding: 14px 14px 92px;
+      background: #ffffff;
+      position: relative;
+      overflow-x: hidden;
+    }
+
+    .top-card {
+      padding: 14px;
+      display: grid;
+      gap: 14px;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: var(--cream-2);
+      box-shadow: var(--shadow-soft);
+    }
+
+    .brand-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .logo-wrap {
+      width: 112px;
+      height: 70px;
+      display: grid;
+      place-items: center;
+      border-radius: var(--radius);
+      background: var(--wine);
+      border: 1px solid rgba(255, 240, 216, 0.18);
+      overflow: hidden;
+    }
+
+    .logo-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      padding: 6px;
+    }
+
+    .mini-status {
+      min-width: 118px;
+      padding: 10px;
+      border-radius: var(--radius);
+      background: var(--cream);
+      color: var(--wine);
+      box-shadow: var(--shadow-soft);
+      text-align: right;
+    }
+
+    .mini-status span {
+      display: block;
+      color: var(--muted);
+      font-size: 11px;
+      font-weight: 900;
+      text-transform: uppercase;
+    }
+
+    .mini-status strong {
+      display: block;
+      margin-top: 3px;
+      font-size: 17px;
+      line-height: 1;
+    }
+
+    .hero h1 {
+      margin: 0;
+      color: var(--wine);
+      font-size: 34px;
+      line-height: 0.96;
+      letter-spacing: 0;
+    }
+
+    .hero p {
+      margin: 8px 0 0;
+      color: var(--muted);
+      line-height: 1.45;
+      font-size: 14px;
+    }
+
+    .quick-grid {
+      margin-top: 14px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .metric {
+      min-height: 116px;
+      padding: 14px;
+      display: grid;
+      align-content: space-between;
+      gap: 12px;
+      border-radius: var(--radius);
+      background: var(--card);
+      box-shadow: var(--shadow-soft);
+      animation: cardIn 360ms ease both;
+    }
+
+    .metric.accent {
+      color: var(--cream);
+      background: linear-gradient(145deg, var(--pink), #d72d4f);
+    }
+
+    .metric span {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      color: inherit;
+      opacity: 0.76;
+      font-size: 11px;
+      font-weight: 900;
+      text-transform: uppercase;
+    }
+
+    .metric strong {
+      color: inherit;
+      font-size: 25px;
+      line-height: 1;
+      overflow-wrap: anywhere;
+    }
+
+    .metric small {
+      color: inherit;
+      opacity: 0.74;
+      line-height: 1.35;
+    }
+
+    .view {
+      display: none;
+      margin-top: 14px;
+      animation: viewIn 260ms ease both;
+    }
+
+    .view.active {
+      display: grid;
+      gap: 12px;
+    }
+
+    .card {
+      padding: 14px;
+      display: grid;
+      gap: 13px;
+      border-radius: var(--radius);
+      background: var(--card);
+      box-shadow: var(--shadow-soft);
+      border: 1px solid rgba(255, 240, 216, 0.6);
+    }
+
+    .card-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: start;
+      gap: 10px;
+    }
+
+    .eyebrow {
+      margin: 0 0 5px;
+      color: var(--muted);
+      font-size: 11px;
+      font-weight: 900;
+      text-transform: uppercase;
+    }
+
+    h2,
+    h3 {
+      margin: 0;
+      color: var(--ink);
+      letter-spacing: 0;
+    }
+
+    h2 {
+      font-size: 21px;
+    }
+
+    h3 {
+      font-size: 17px;
+    }
+
+    form {
+      display: grid;
+      gap: 12px;
+    }
+
+    .field {
+      display: grid;
+      gap: 7px;
+    }
+
+    .field label {
+      color: var(--muted);
+      font-size: 11px;
+      font-weight: 900;
+      text-transform: uppercase;
+    }
+
+    .field input,
+    .field select {
+      width: 100%;
+      min-height: 46px;
+      padding: 0 12px;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      outline: none;
+      background: #fff;
+      color: var(--ink);
+      transition: border-color 160ms ease, box-shadow 160ms ease;
+    }
+
+    .field input:focus,
+    .field select:focus {
+      border-color: var(--pink);
+      box-shadow: 0 0 0 4px rgba(255, 64, 102, 0.13);
+    }
+
+    .split {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .btn {
+      min-height: 48px;
+      padding: 0 16px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      border-radius: var(--radius);
+      color: var(--cream);
+      background: var(--wine);
+      font-weight: 900;
+      position: relative;
+      overflow: hidden;
+      transition: transform 180ms ease, box-shadow 180ms ease;
+    }
+
+    .btn.primary {
+      background: linear-gradient(145deg, var(--pink), #d72d4f);
+      box-shadow: 0 12px 24px rgba(255, 64, 102, 0.22);
+    }
+
+    .btn.secondary {
+      color: var(--wine);
+      background: var(--cream);
+      border: 1px solid var(--line);
+    }
+
+    .btn:hover {
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-soft);
+    }
+
+    .products-strip {
+      display: grid;
+      gap: 10px;
+    }
+
+    .sweet-card {
+      min-height: 124px;
+      padding: 14px;
+      display: grid;
+      gap: 9px;
+      border-radius: var(--radius);
+      color: var(--cream);
+      background: linear-gradient(145deg, var(--wine), var(--cocoa));
+      position: relative;
+      overflow: hidden;
+    }
+
+    .sweet-card.bombom-uva {
+      background: linear-gradient(145deg, var(--wine), var(--pink));
+    }
+
+    .sweet-card.brownie {
+      background: linear-gradient(145deg, var(--cocoa), #b56d42);
+    }
+
+    .sweet-card::after {
+      content: "";
+      position: absolute;
+      right: -28px;
+      bottom: -30px;
+      width: 110px;
+      height: 110px;
+      border-radius: 50%;
+      background: rgba(255, 240, 216, 0.18);
+    }
+
+    .sweet-card > * {
+      position: relative;
+      z-index: 1;
+    }
+
+    .sweet-card span {
+      color: rgba(255, 240, 216, 0.78);
+      font-size: 12px;
+      font-weight: 900;
+      text-transform: uppercase;
+    }
+
+    .sweet-card strong {
+      font-size: 27px;
+      line-height: 1;
+    }
+
+    .sweet-card p {
+      margin: 0;
+      color: rgba(255, 240, 216, 0.78);
+      font-size: 12px;
+      line-height: 1.35;
+    }
+
+    .list {
+      display: grid;
+      gap: 9px;
+    }
+
+    .list-row {
+      min-height: 64px;
+      padding: 11px;
+      display: grid;
+      grid-template-columns: 38px minmax(0, 1fr) auto;
+      gap: 10px;
+      align-items: center;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: #fff;
+    }
+
+    .list-row.is-new {
+      animation: saleFlash 720ms ease both;
+    }
+
+    .bubble {
+      width: 38px;
+      height: 38px;
+      display: grid;
+      place-items: center;
+      border-radius: var(--radius);
+      background: var(--pink-soft);
+      color: var(--pink);
+    }
+
+    .list-row strong {
+      display: block;
+      color: var(--ink);
+      overflow-wrap: anywhere;
+    }
+
+    .list-row small {
+      display: block;
+      margin-top: 3px;
+      color: var(--muted);
+      font-size: 12px;
+      line-height: 1.25;
+    }
+
+    .money {
+      color: var(--mint);
+      font-weight: 900;
+      white-space: nowrap;
+    }
+
+    .money.negative {
+      color: var(--danger);
+    }
+
+    .icon-btn {
+      width: 34px;
+      height: 34px;
+      display: grid;
+      place-items: center;
+      border-radius: var(--radius);
+      color: var(--danger);
+      background: var(--danger-soft);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .period {
+      display: grid;
+      gap: 10px;
+    }
+
+    .chart {
+      height: 300px;
+      padding: 14px 8px 6px;
+      display: grid;
+      grid-auto-flow: column;
+      grid-auto-columns: minmax(74px, 1fr);
+      align-items: end;
+      gap: 10px;
+      overflow-x: auto;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background:
+        linear-gradient(to top, rgba(239, 217, 199, 0.7) 1px, transparent 1px) 0 0 / 100% 50px,
+        #fff;
+    }
+
+    .bar-group {
+      height: 100%;
+      display: grid;
+      grid-template-rows: 1fr auto;
+      gap: 7px;
+      text-align: center;
+    }
+
+    .bar-stage {
+      height: 100%;
+      position: relative;
+      display: grid;
+      align-items: end;
+      padding-inline: 7px;
+    }
+
+    .bar {
+      align-self: end;
+      min-height: 4px;
+      border-radius: 7px 7px 4px 4px;
+      background: linear-gradient(180deg, var(--pink), var(--wine));
+      position: relative;
+      animation: growBar 700ms ease both;
+    }
+
+    .bar span {
+      position: absolute;
+      left: 50%;
+      top: -27px;
+      transform: translateX(-50%);
+      color: var(--ink);
+      font-size: 11px;
+      font-weight: 900;
+      white-space: nowrap;
+    }
+
+    .bar-label {
+      color: var(--muted);
+      font-size: 11px;
+      font-weight: 800;
+    }
+
+    .goal-line {
+      position: absolute;
+      left: 3px;
+      right: 3px;
+      bottom: var(--goal);
+      height: 0;
+      border-top: 2px dashed var(--caramel);
+      z-index: 2;
+    }
+
+    .goal-line span {
+      position: absolute;
+      right: 0;
+      bottom: 5px;
+      padding: 2px 5px;
+      border-radius: 999px;
+      color: var(--wine);
+      background: var(--cream);
+      border: 1px solid var(--line);
+      font-size: 10px;
+      font-weight: 900;
+      white-space: nowrap;
+    }
+
+    .chart-summary {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .chart-stat {
+      padding: 11px;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: #fff;
+    }
+
+    .chart-stat span {
+      display: block;
+      color: var(--muted);
+      font-size: 11px;
+      font-weight: 900;
+      text-transform: uppercase;
+    }
+
+    .chart-stat strong {
+      display: block;
+      margin-top: 5px;
+      color: var(--ink);
+      font-size: 17px;
+      line-height: 1;
+    }
+
+    .chart-legend {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+      color: var(--muted);
+      font-size: 12px;
+      font-weight: 900;
+    }
+
+    .legend-dot {
+      width: 11px;
+      height: 11px;
+      display: inline-block;
+      margin-right: 6px;
+      border-radius: 3px;
+      background: linear-gradient(180deg, var(--pink), var(--wine));
+      vertical-align: -1px;
+    }
+
+    .legend-dot.goal {
+      height: 0;
+      border-radius: 0;
+      background: transparent;
+      border-top: 2px dashed var(--caramel);
+    }
+
+    .editor-row {
+      padding: 11px;
+      display: grid;
+      gap: 10px;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: #fff;
+    }
+
+    .editor-actions {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr auto;
+      gap: 8px;
+      align-items: end;
+    }
+
+    .goal-row {
+      padding: 12px;
+      display: grid;
+      gap: 9px;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: #fff;
+    }
+
+    .goal-head {
+      display: flex;
+      justify-content: space-between;
+      gap: 10px;
+      color: var(--ink);
+      font-weight: 900;
+    }
+
+    .pill {
+      width: fit-content;
+      max-width: 100%;
+      padding: 5px 8px;
+      border-radius: 999px;
+      background: var(--pink-soft);
+      color: var(--wine);
+      font-size: 12px;
+      font-weight: 900;
+    }
+
+    .progress {
+      height: 10px;
+      overflow: hidden;
+      border-radius: 999px;
+      background: #f3dfd2;
+    }
+
+    .progress span {
+      display: block;
+      width: var(--w);
+      height: 100%;
+      border-radius: inherit;
+      background: linear-gradient(90deg, var(--pink), var(--caramel));
+      animation: growWidth 620ms ease both;
+    }
+
+    .bottom-nav {
+      position: fixed;
+      left: 50%;
+      bottom: 14px;
+      z-index: 20;
+      width: min(432px, calc(100% - 28px));
+      padding: 8px;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 7px;
+      border: 1px solid rgba(255, 240, 216, 0.22);
+      border-radius: var(--radius);
+      background: rgba(255, 250, 241, 0.92);
+      box-shadow: var(--shadow);
+      backdrop-filter: blur(14px);
+      transform: translateX(-50%);
+    }
+
+    .nav-btn {
+      min-height: 50px;
+      display: grid;
+      place-items: center;
+      gap: 2px;
+      border-radius: 7px;
+      color: var(--muted);
+      background: transparent;
+      font-size: 11px;
+      font-weight: 900;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .nav-btn svg {
+      width: 20px;
+      height: 20px;
+      stroke: currentColor;
+      stroke-width: 2;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      fill: none;
+    }
+
+    .nav-btn.active {
+      color: var(--cream);
+      background: var(--wine);
+    }
+
+    .toast-zone {
+      position: fixed;
+      top: 14px;
+      left: 50%;
+      z-index: 30;
+      width: min(432px, calc(100% - 28px));
+      display: grid;
+      gap: 8px;
+      pointer-events: none;
+      transform: translateX(-50%);
+    }
+
+    .toast {
+      padding: 13px 14px;
+      border-radius: var(--radius);
+      border: 1px solid var(--line);
+      border-left: 5px solid var(--pink);
+      background: rgba(255, 250, 241, 0.96);
+      box-shadow: var(--shadow);
+      animation: toastIn 240ms ease both, toastOut 220ms ease 2600ms forwards;
+    }
+
+    .toast.cost {
+      border-left-color: var(--danger);
+    }
+
+    .toast strong {
+      display: block;
+      color: var(--ink);
+      margin-bottom: 3px;
+    }
+
+    .toast span {
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .pop-stage {
+      position: fixed;
+      inset: 0;
+      z-index: 29;
+      pointer-events: none;
+      overflow: hidden;
+    }
+
+    .sale-pop,
+    .cost-pop {
+      position: fixed;
+      left: 50%;
+      top: 54%;
+      padding: 10px 14px;
+      border-radius: 999px;
+      font-weight: 900;
+      box-shadow: var(--shadow);
+      transform: translate(-50%, -50%);
+    }
+
+    .sale-pop {
+      color: var(--pink);
+      background: var(--pink-soft);
+      animation: saleRise 1100ms ease-out forwards;
+    }
+
+    .cost-pop {
+      color: var(--danger);
+      background: var(--danger-soft);
+      animation: costDrop 1100ms ease-in forwards;
+    }
+
+    .empty {
+      padding: 18px 10px;
+      color: var(--muted);
+      text-align: center;
+      line-height: 1.45;
+    }
+
+    .icon {
+      width: 18px;
+      height: 18px;
+      stroke: currentColor;
+      stroke-width: 2;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      fill: none;
+    }
+
+    .burst::after {
+      content: "";
+      position: absolute;
+      inset: 50%;
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.58);
+      animation: buttonPop 520ms ease-out;
+      pointer-events: none;
+    }
+
+    @keyframes viewIn {
+      from {
+        opacity: 0;
+        transform: translateY(8px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @keyframes cardIn {
+      from {
+        opacity: 0;
+        transform: translateY(10px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @keyframes buttonPop {
+      from {
+        opacity: 0.8;
+        transform: translate(-50%, -50%) scale(0.2);
+      }
+      to {
+        opacity: 0;
+        transform: translate(-50%, -50%) scale(9);
+      }
+    }
+
+    @keyframes saleRise {
+      0% {
+        opacity: 0;
+        transform: translate(-50%, 20%) scale(0.82);
+      }
+      20% {
+        opacity: 1;
+        transform: translate(-50%, -18%) scale(1.08);
+      }
+      100% {
+        opacity: 0;
+        transform: translate(-50%, -185%) scale(0.96);
+      }
+    }
+
+    @keyframes costDrop {
+      0% {
+        opacity: 0;
+        transform: translate(-50%, -115%) rotate(0deg) scale(0.9);
+      }
+      20% {
+        opacity: 1;
+        transform: translate(-50%, -45%) rotate(-2deg) scale(1.05);
+      }
+      100% {
+        opacity: 0;
+        transform: translate(-50%, 175%) rotate(3deg) scale(0.96);
+      }
+    }
+
+    @keyframes saleFlash {
+      0% {
+        background: var(--pink-soft);
+        transform: translateY(-3px);
+      }
+      100% {
+        background: #fff;
+        transform: translateY(0);
+      }
+    }
+
+    @keyframes toastIn {
+      from {
+        opacity: 0;
+        transform: translateY(-10px) scale(0.98);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    @keyframes toastOut {
+      to {
+        opacity: 0;
+        transform: translateY(-10px) scale(0.98);
+      }
+    }
+
+    @keyframes growBar {
+      from {
+        height: 0;
+      }
+    }
+
+    @keyframes growWidth {
+      from {
+        width: 0;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *,
+      *::before,
+      *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        scroll-behavior: auto !important;
+        transition-duration: 0.01ms !important;
+      }
+    }
+
+    @media (min-width: 760px) {
+      .phone-shell {
+        min-height: calc(100vh - 40px);
+        margin: 20px auto;
+        border-radius: var(--radius);
+        box-shadow: var(--shadow);
+      }
+    }
+
+    @media (max-width: 390px) {
+      .split,
+      .quick-grid,
+      .editor-actions {
+        grid-template-columns: 1fr;
+      }
+
+      .hero h1 {
+        font-size: 30px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="toast-zone" id="toastZone"></div>
+  <div class="pop-stage" id="popStage"></div>
+
+  <main class="phone-shell">
+    <section class="top-card">
+      <div class="brand-row">
+        <div class="logo-wrap">
+          <img src="dolce-desejo-logo.png" alt="Dolce Desejo Confeitaria" />
+        </div>
+        <div class="mini-status">
+          <span>Hoje</span>
+          <strong id="todaySales">R$ 0,00</strong>
+        </div>
+      </div>
+
+      <div class="hero">
+        <h1>Dolce</h1>
+        <p>Vendas, custos e metas em uma versão mobile, fofa e prática para a Dolce Desejo.</p>
+      </div>
+    </section>
+
+    <section class="quick-grid" aria-label="Resumo">
+      <article class="metric accent">
+        <span>
+          <svg class="icon" viewBox="0 0 24 24"><path d="M12 21s-7-4.35-9.2-8.7C1 8.75 3.2 5 7 5c2 0 3.3 1.1 5 3 1.7-1.9 3-3 5-3 3.8 0 6 3.75 4.2 7.3C19 16.65 12 21 12 21z"/></svg>
+          Vendas
+        </span>
+        <strong id="grossRevenue">R$ 0,00</strong>
+        <small>Receita total</small>
+      </article>
+      <article class="metric">
+        <span>
+          <svg class="icon" viewBox="0 0 24 24"><path d="M4 19V5"/><path d="M4 19h16"/><path d="m7 15 4-4 3 3 5-7"/></svg>
+          Lucro
+        </span>
+        <strong id="netProfit">R$ 0,00</strong>
+        <small>Após custos</small>
+      </article>
+      <article class="metric">
+        <span>
+          <svg class="icon" viewBox="0 0 24 24"><path d="M6 8h12l-1 12H7L6 8z"/><path d="M9 8a3 3 0 0 1 6 0"/></svg>
+          Itens
+        </span>
+        <strong id="itemsSold">0</strong>
+        <small>Unidades vendidas</small>
+      </article>
+      <article class="metric">
+        <span>
+          <svg class="icon" viewBox="0 0 24 24"><path d="M19 5 5 19"/><circle cx="7" cy="7" r="2"/><circle cx="17" cy="17" r="2"/></svg>
+          Margem
+        </span>
+        <strong id="profitMargin">0%</strong>
+        <small>Custo-benefício</small>
+      </article>
+    </section>
+
+    <section class="view active" id="vendasView">
+      <article class="card">
+        <div class="card-head">
+          <div>
+            <p class="eyebrow">Nova venda</p>
+            <h2>Registrar doce</h2>
+          </div>
+          <span class="pill">fofinho</span>
+        </div>
+        <form id="saleForm">
+          <div class="field">
+            <label for="saleProduct">Produto</label>
+            <select id="saleProduct"></select>
+          </div>
+          <div class="split">
+            <div class="field">
+              <label for="saleQty">Quantidade</label>
+              <input id="saleQty" type="number" min="1" step="1" value="1" required />
+            </div>
+            <div class="field">
+              <label for="saleDate">Data</label>
+              <input id="saleDate" type="date" required />
+            </div>
+          </div>
+          <button class="btn primary" type="submit" id="saleSubmit">
+            <svg class="icon" viewBox="0 0 24 24"><path d="M12 5v14"/><path d="M5 12h14"/></svg>
+            Registrar venda
+          </button>
+        </form>
+      </article>
+
+      <section class="products-strip" id="productCards"></section>
+
+      <article class="card">
+        <div>
+          <p class="eyebrow">Histórico</p>
+          <h3>Vendas recentes</h3>
+        </div>
+        <div class="list" id="salesList"></div>
+      </article>
+    </section>
+
+    <section class="view" id="graficoView">
+      <article class="card">
+        <div>
+          <p class="eyebrow">Período</p>
+          <h2>Gráfico de vendas</h2>
+        </div>
+        <div class="period">
+          <div class="split">
+            <div class="field">
+              <label for="startDate">Início</label>
+              <input id="startDate" type="date" />
+            </div>
+            <div class="field">
+              <label for="endDate">Fim</label>
+              <input id="endDate" type="date" />
+            </div>
+          </div>
+          <div class="field">
+            <label for="chartMode">Indicador</label>
+            <select id="chartMode">
+              <option value="revenue">Faturamento</option>
+              <option value="profit">Lucro</option>
+              <option value="quantity">Quantidade</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="chartGroup">Agrupar por</label>
+            <select id="chartGroup">
+              <option value="day">Dias</option>
+              <option value="month">Meses</option>
+              <option value="year">Anos</option>
+            </select>
+          </div>
+        </div>
+        <div class="chart-summary">
+          <div class="chart-stat">
+            <span>Realizado</span>
+            <strong id="chartActual">R$ 0,00</strong>
+          </div>
+          <div class="chart-stat">
+            <span>Meta do período</span>
+            <strong id="chartGoal">R$ 0,00</strong>
+          </div>
+        </div>
+        <div class="chart-legend">
+          <span><i class="legend-dot"></i>Realizado</span>
+          <span><i class="legend-dot goal"></i>Meta</span>
+        </div>
+        <div class="chart" id="bars"></div>
+      </article>
+    </section>
+
+    <section class="view" id="custosView">
+      <article class="card">
+        <div class="card-head">
+          <div>
+            <p class="eyebrow">Produtos</p>
+            <h2>Preço, custo e meta</h2>
+          </div>
+          <button class="btn secondary" type="button" id="addProductBtn">
+            <svg class="icon" viewBox="0 0 24 24"><path d="M12 5v14"/><path d="M5 12h14"/></svg>
+            Novo
+          </button>
+        </div>
+        <div class="list" id="productEditor"></div>
+      </article>
+
+      <article class="card">
+        <div>
+          <p class="eyebrow">Despesa</p>
+          <h2>Custo do caixa</h2>
+        </div>
+        <form id="expenseForm">
+          <div class="field">
+            <label for="expenseDescription">Descrição</label>
+            <input id="expenseDescription" required placeholder="Embalagens, ingredientes..." />
+          </div>
+          <div class="split">
+            <div class="field">
+              <label for="expenseAmount">Valor</label>
+              <input id="expenseAmount" type="number" min="0.01" step="0.01" required />
+            </div>
+            <div class="field">
+              <label for="expenseDate">Data</label>
+              <input id="expenseDate" type="date" required />
+            </div>
+          </div>
+          <button class="btn primary" type="submit" id="expenseSubmit">
+            <svg class="icon" viewBox="0 0 24 24"><path d="M12 3v18"/><path d="M6 9l6-6 6 6"/></svg>
+            Registrar custo
+          </button>
+        </form>
+      </article>
+
+      <article class="card">
+        <div class="card-head">
+          <div>
+            <p class="eyebrow">Produção</p>
+            <h2>Lote produzido</h2>
+          </div>
+          <span class="pill" id="productionPreview">R$ 0,00 previsto</span>
+        </div>
+        <form id="productionForm">
+          <div class="field">
+            <label for="productionProduct">Produto produzido</label>
+            <select id="productionProduct"></select>
+          </div>
+          <div class="split">
+            <div class="field">
+              <label for="productionQty">Quantidade gerada</label>
+              <input id="productionQty" type="number" min="1" step="1" value="1" required />
+            </div>
+            <div class="field">
+              <label for="productionDate">Data da produção</label>
+              <input id="productionDate" type="date" required />
+            </div>
+          </div>
+          <button class="btn primary" type="submit" id="productionSubmit">
+            <svg class="icon" viewBox="0 0 24 24"><path d="M6 8h12l-1 12H7L6 8z"/><path d="M9 8a3 3 0 0 1 6 0"/><path d="M9 13h6"/></svg>
+            Registrar produção
+          </button>
+        </form>
+        <div class="list" id="productionList"></div>
+      </article>
+
+      <article class="card">
+        <div>
+          <p class="eyebrow">Metas</p>
+          <h2>Progresso doce</h2>
+        </div>
+        <div class="list" id="goalsList"></div>
+      </article>
+
+      <article class="card">
+        <div>
+          <p class="eyebrow">Custos</p>
+          <h2>Despesas registradas</h2>
+        </div>
+        <div class="list" id="expensesList"></div>
+      </article>
+    </section>
+  </main>
+
+  <nav class="bottom-nav" aria-label="Navegação principal">
+    <button class="nav-btn active" type="button" data-tab="vendas">
+      <svg viewBox="0 0 24 24"><path d="M12 21s-7-4.35-9.2-8.7C1 8.75 3.2 5 7 5c2 0 3.3 1.1 5 3 1.7-1.9 3-3 5-3 3.8 0 6 3.75 4.2 7.3C19 16.65 12 21 12 21z"/></svg>
+      Vendas
+    </button>
+    <button class="nav-btn" type="button" data-tab="grafico">
+      <svg viewBox="0 0 24 24"><path d="M4 19V5"/><path d="M4 19h16"/><path d="M8 16v-5"/><path d="M12 16V8"/><path d="M16 16v-3"/></svg>
+      Gráfico
+    </button>
+    <button class="nav-btn" type="button" data-tab="custos">
+      <svg viewBox="0 0 24 24"><path d="M6 8h12l-1 12H7L6 8z"/><path d="M9 8a3 3 0 0 1 6 0"/><path d="M12 11v5"/><path d="M9.5 13.5h5"/></svg>
+      Custos
+    </button>
+  </nav>
+
+  <script>
+    const STORAGE_KEY = "controle-doces-vendas-v1";
+    const currency = new Intl.NumberFormat("pt-BR", { style: "currency", currency: "BRL" });
+    const numberFmt = new Intl.NumberFormat("pt-BR", { maximumFractionDigits: 1 });
+
+    const defaultProducts = [
+      { id: "bombom-uva", name: "Bombom de uva", price: 12, cost: 5, goal: 40, type: "bombom-uva" },
+      { id: "brownie", name: "Brownie", price: 14, cost: 6, goal: 35, type: "brownie" }
+    ];
+
+    function cloneDefaultProducts() {
+      return defaultProducts.map(product => ({ ...product }));
+    }
+
+    const state = loadState();
+    let lastSaleId = "";
+
+    const saleForm = document.querySelector("#saleForm");
+    const expenseForm = document.querySelector("#expenseForm");
+    const productionForm = document.querySelector("#productionForm");
+    const saleProduct = document.querySelector("#saleProduct");
+    const saleDate = document.querySelector("#saleDate");
+    const expenseDate = document.querySelector("#expenseDate");
+    const productionProduct = document.querySelector("#productionProduct");
+    const productionQty = document.querySelector("#productionQty");
+    const productionDate = document.querySelector("#productionDate");
+    const startDate = document.querySelector("#startDate");
+    const endDate = document.querySelector("#endDate");
+    const chartMode = document.querySelector("#chartMode");
+    const chartGroup = document.querySelector("#chartGroup");
+    const toastZone = document.querySelector("#toastZone");
+    const popStage = document.querySelector("#popStage");
+
+    saleDate.valueAsDate = new Date();
+    expenseDate.valueAsDate = new Date();
+    productionDate.valueAsDate = new Date();
+    setDefaultPeriod();
+
+    function loadState() {
+      const fallback = { products: cloneDefaultProducts(), sales: [], expenses: [], productions: [] };
+      try {
+        const saved = JSON.parse(localStorage.getItem(STORAGE_KEY));
+        const products = Array.isArray(saved?.products) && saved.products.length ? saved.products : cloneDefaultProducts();
+        return {
+          products: products.map((product, index) => ({ ...product, type: product.type || (index === 0 ? "bombom-uva" : "brownie") })),
+          sales: Array.isArray(saved?.sales) ? saved.sales : [],
+          expenses: Array.isArray(saved?.expenses) ? saved.expenses : [],
+          productions: Array.isArray(saved?.productions) ? saved.productions : []
+        };
+      } catch {
+        return fallback;
+      }
+    }
+
+    function saveState() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+    }
+
+    function toNumber(value) {
+      const number = Number(value);
+      return Number.isFinite(number) ? number : 0;
+    }
+
+    function getProduct(id) {
+      return state.products.find(product => product.id === id) || state.products[0];
+    }
+
+    function getSaleMath(sale) {
+      const product = getProduct(sale.productId);
+      const qty = toNumber(sale.qty);
+      const revenue = qty * toNumber(product.price);
+      const unitCost = qty * toNumber(product.cost);
+      return { product, qty, revenue, unitCost, profit: revenue - unitCost };
+    }
+
+    function getProductionMath(production) {
+      const product = getProduct(production.productId);
+      const qty = toNumber(production.qty);
+      const expectedRevenue = qty * toNumber(product.price);
+      const expectedCost = qty * toNumber(product.cost);
+      return { product, qty, expectedRevenue, expectedCost, expectedProfit: expectedRevenue - expectedCost };
+    }
+
+    function getTotals(filter = {}) {
+      const sales = state.sales.filter(sale => isInPeriod(sale.date, filter.start, filter.end));
+      const expenses = state.expenses.filter(expense => isInPeriod(expense.date, filter.start, filter.end));
+      const totals = sales.reduce((acc, sale) => {
+        const math = getSaleMath(sale);
+        acc.revenue += math.revenue;
+        acc.unitCost += math.unitCost;
+        acc.quantity += math.qty;
+        acc.byProduct[sale.productId] = (acc.byProduct[sale.productId] || 0) + math.qty;
+        return acc;
+      }, { revenue: 0, unitCost: 0, quantity: 0, byProduct: {} });
+
+      totals.extraExpenses = expenses.reduce((sum, expense) => sum + toNumber(expense.amount), 0);
+      totals.netProfit = totals.revenue - totals.unitCost - totals.extraExpenses;
+      totals.margin = totals.revenue > 0 ? totals.netProfit / totals.revenue : 0;
+      return totals;
+    }
+
+    function isInPeriod(date, start, end) {
+      if (!date) return false;
+      if (start && date < start) return false;
+      if (end && date > end) return false;
+      return true;
+    }
+
+    function todayIso() {
+      const now = new Date();
+      const offset = now.getTimezoneOffset();
+      return new Date(now.getTime() - offset * 60000).toISOString().slice(0, 10);
+    }
+
+    function setDefaultPeriod() {
+      const today = todayIso();
+      startDate.value = `${today.slice(0, 8)}01`;
+      endDate.value = today;
+    }
+
+    function formatDate(date) {
+      if (!date) return "-";
+      const [year, month, day] = date.split("-");
+      return `${day}/${month}/${year}`;
+    }
+
+    function escapeHtml(value) {
+      return String(value)
+        .replaceAll("&", "&amp;")
+        .replaceAll("<", "&lt;")
+        .replaceAll(">", "&gt;")
+        .replaceAll('"', "&quot;")
+        .replaceAll("'", "&#039;");
+    }
+
+    function renderProductSelect() {
+      saleProduct.innerHTML = state.products.map(product => `
+        <option value="${product.id}">${escapeHtml(product.name)} - ${currency.format(toNumber(product.price))}</option>
+      `).join("");
+      productionProduct.innerHTML = state.products.map(product => `
+        <option value="${product.id}">${escapeHtml(product.name)} - retorno ${currency.format(toNumber(product.price))}/un.</option>
+      `).join("");
+      updateProductionPreview();
+    }
+
+    function renderSummary() {
+      const totals = getTotals();
+      const todayTotals = getTotals({ start: todayIso(), end: todayIso() });
+      document.querySelector("#grossRevenue").textContent = currency.format(totals.revenue);
+      document.querySelector("#netProfit").textContent = currency.format(totals.netProfit);
+      document.querySelector("#itemsSold").textContent = totals.quantity;
+      document.querySelector("#profitMargin").textContent = `${numberFmt.format(totals.margin * 100)}%`;
+      document.querySelector("#todaySales").textContent = currency.format(todayTotals.revenue);
+    }
+
+    function renderProductCards() {
+      const totals = getTotals();
+      document.querySelector("#productCards").innerHTML = state.products.map(product => {
+        const qty = totals.byProduct[product.id] || 0;
+        const revenue = qty * toNumber(product.price);
+        const profit = revenue - qty * toNumber(product.cost);
+        return `
+          <article class="sweet-card ${product.type || "custom"}">
+            <span>${qty} vendido(s)</span>
+            <h3>${escapeHtml(product.name)}</h3>
+            <strong>${currency.format(revenue)}</strong>
+            <p>Preço ${currency.format(toNumber(product.price))} | Custo ${currency.format(toNumber(product.cost))} | Lucro ${currency.format(profit)}</p>
+          </article>
+        `;
+      }).join("");
+    }
+
+    function saleIcon() {
+      return `<svg class="icon" viewBox="0 0 24 24"><path d="M12 21s-7-4.35-9.2-8.7C1 8.75 3.2 5 7 5c2 0 3.3 1.1 5 3 1.7-1.9 3-3 5-3 3.8 0 6 3.75 4.2 7.3C19 16.65 12 21 12 21z"/></svg>`;
+    }
+
+    function renderSalesList() {
+      const list = document.querySelector("#salesList");
+      if (!state.sales.length) {
+        list.innerHTML = `<div class="empty">Nenhuma venda registrada ainda.</div>`;
+        return;
+      }
+
+      list.innerHTML = state.sales
+        .slice()
+        .sort((a, b) => new Date(b.date) - new Date(a.date))
+        .map(sale => {
+          const math = getSaleMath(sale);
+          return `
+            <div class="list-row ${sale.id === lastSaleId ? "is-new" : ""}">
+              <span class="bubble">${saleIcon()}</span>
+              <div>
+                <strong>${escapeHtml(math.product.name)}</strong>
+                <small>${math.qty} un. | ${formatDate(sale.date)} | lucro ${currency.format(math.profit)}</small>
+              </div>
+              <div>
+                <span class="money">${currency.format(math.revenue)}</span>
+                <button class="icon-btn" type="button" title="Remover" data-remove-sale="${sale.id}">x</button>
+              </div>
+            </div>
+          `;
+        }).join("");
+    }
+
+    function renderChart() {
+      const start = startDate.value;
+      const end = endDate.value;
+      const mode = chartMode.value;
+      const group = chartGroup.value;
+      const sales = state.sales.filter(sale => isInPeriod(sale.date, start, end));
+      const byPeriod = {};
+
+      sales.forEach(sale => {
+        const math = getSaleMath(sale);
+        const key = getChartKey(sale.date, group);
+        byPeriod[key] ||= { revenue: 0, profit: 0, quantity: 0 };
+        byPeriod[key].revenue += math.revenue;
+        byPeriod[key].profit += math.profit;
+        byPeriod[key].quantity += math.qty;
+      });
+
+      const rows = Object.entries(byPeriod).sort(([a], [b]) => a.localeCompare(b));
+      const goalPerBucket = getChartGoal(mode);
+      const periodActual = rows.reduce((sum, [, values]) => sum + values[mode], 0);
+      const periodGoal = rows.length * goalPerBucket;
+      const max = Math.max(1, goalPerBucket, ...rows.map(([, values]) => values[mode]));
+      const bars = document.querySelector("#bars");
+      document.querySelector("#chartActual").textContent = formatChartValue(periodActual, mode);
+      document.querySelector("#chartGoal").textContent = formatChartValue(periodGoal, mode);
+
+      if (!rows.length) {
+        bars.innerHTML = `<div class="empty">Sem vendas no período.</div>`;
+        return;
+      }
+
+      bars.innerHTML = rows.map(([key, values]) => {
+        const value = values[mode];
+        const actualHeight = Math.max(4, value / max * 100);
+        const goalHeight = Math.max(4, goalPerBucket / max * 100);
+        return `
+          <div class="bar-group">
+            <div class="bar-stage" style="--goal:${goalHeight}%">
+              <div class="bar" style="height:${actualHeight}%"><span>${formatChartValue(value, mode)}</span></div>
+              <div class="goal-line"><span>${formatChartValue(goalPerBucket, mode)}</span></div>
+            </div>
+            <div class="bar-label">${formatChartLabel(key, group)}</div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    function getChartKey(date, group) {
+      if (group === "year") return date.slice(0, 4);
+      if (group === "month") return date.slice(0, 7);
+      return date;
+    }
+
+    function formatChartLabel(key, group) {
+      if (group === "year") return key;
+      if (group === "month") {
+        const [year, month] = key.split("-");
+        return `${month}/${year}`;
+      }
+      return formatDate(key);
+    }
+
+    function getChartGoal(mode) {
+      return state.products.reduce((sum, product) => {
+        const goal = Math.max(0, toNumber(product.goal));
+        if (mode === "quantity") return sum + goal;
+        if (mode === "profit") return sum + goal * (toNumber(product.price) - toNumber(product.cost));
+        return sum + goal * toNumber(product.price);
+      }, 0);
+    }
+
+    function formatChartValue(value, mode) {
+      if (mode === "quantity") return `${numberFmt.format(value)} un.`;
+      return currency.format(value);
+    }
+
+    function renderProductEditor() {
+      document.querySelector("#productEditor").innerHTML = state.products.map(product => `
+        <div class="editor-row" data-product="${product.id}">
+          <div class="field">
+            <label>Produto</label>
+            <input value="${escapeHtml(product.name)}" data-edit="name" />
+          </div>
+          <div class="editor-actions">
+            <div class="field">
+              <label>Preço</label>
+              <input type="number" min="0" step="0.01" value="${toNumber(product.price)}" data-edit="price" />
+            </div>
+            <div class="field">
+              <label>Custo</label>
+              <input type="number" min="0" step="0.01" value="${toNumber(product.cost)}" data-edit="cost" />
+            </div>
+            <div class="field">
+              <label>Meta</label>
+              <input type="number" min="0" step="1" value="${toNumber(product.goal)}" data-edit="goal" />
+            </div>
+            <button class="icon-btn" type="button" title="Remover produto" data-remove-product="${product.id}">x</button>
+          </div>
+        </div>
+      `).join("");
+    }
+
+    function renderGoals() {
+      const totals = getTotals();
+      document.querySelector("#goalsList").innerHTML = state.products.map(product => {
+        const sold = totals.byProduct[product.id] || 0;
+        const goal = Math.max(1, toNumber(product.goal));
+        const progress = Math.min(100, sold / goal * 100);
+        return `
+          <div class="goal-row">
+            <div class="goal-head">
+              <span>${escapeHtml(product.name)}</span>
+              <span class="pill">${sold}/${goal}</span>
+            </div>
+            <div class="progress"><span style="--w:${progress}%"></span></div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    function renderExpensesList() {
+      const list = document.querySelector("#expensesList");
+      if (!state.expenses.length) {
+        list.innerHTML = `<div class="empty">Nenhuma despesa registrada.</div>`;
+        return;
+      }
+
+      list.innerHTML = state.expenses
+        .slice()
+        .sort((a, b) => new Date(b.date) - new Date(a.date))
+        .map(expense => `
+          <div class="list-row">
+            <span class="bubble">
+              <svg class="icon" viewBox="0 0 24 24"><path d="M12 3v18"/><path d="M6 9l6-6 6 6"/></svg>
+            </span>
+            <div>
+              <strong>${escapeHtml(expense.description)}</strong>
+              <small>${formatDate(expense.date)}</small>
+            </div>
+            <div>
+              <span class="money negative">${currency.format(toNumber(expense.amount))}</span>
+              <button class="icon-btn" type="button" title="Remover" data-remove-expense="${expense.id}">x</button>
+            </div>
+          </div>
+        `).join("");
+    }
+
+    function renderProductionList() {
+      const list = document.querySelector("#productionList");
+      if (!state.productions.length) {
+        list.innerHTML = `<div class="empty">Nenhuma produção registrada ainda.</div>`;
+        return;
+      }
+
+      list.innerHTML = state.productions
+        .slice()
+        .sort((a, b) => new Date(b.date) - new Date(a.date))
+        .map(production => {
+          const math = getProductionMath(production);
+          return `
+            <div class="list-row">
+              <span class="bubble">
+                <svg class="icon" viewBox="0 0 24 24"><path d="M6 8h12l-1 12H7L6 8z"/><path d="M9 8a3 3 0 0 1 6 0"/></svg>
+              </span>
+              <div>
+                <strong>${escapeHtml(math.product.name)}</strong>
+                <small>${math.qty} un. produzidas em ${formatDate(production.date)} | lucro previsto ${currency.format(math.expectedProfit)}</small>
+              </div>
+              <div>
+                <span class="money">${currency.format(math.expectedRevenue)}</span>
+                <button class="icon-btn" type="button" title="Remover produção" data-remove-production="${production.id}">x</button>
+              </div>
+            </div>
+          `;
+        }).join("");
+    }
+
+    function updateProductionPreview() {
+      if (!productionProduct || !productionQty) return;
+      const product = getProduct(productionProduct.value);
+      const qty = Math.max(1, Math.round(toNumber(productionQty.value)));
+      const expectedRevenue = qty * toNumber(product.price);
+      const expectedProfit = expectedRevenue - qty * toNumber(product.cost);
+      document.querySelector("#productionPreview").textContent = `${currency.format(expectedRevenue)} previsto | ${currency.format(expectedProfit)} lucro`;
+    }
+
+    function showToast(kind, title, message, amount) {
+      const toast = document.createElement("div");
+      toast.className = `toast ${kind}`;
+      toast.innerHTML = `<strong>${title}</strong><span>${message}</span>`;
+      toastZone.appendChild(toast);
+      setTimeout(() => toast.remove(), 3000);
+
+      if (amount) {
+        const pop = document.createElement("div");
+        pop.className = kind === "cost" ? "cost-pop" : "sale-pop";
+        pop.textContent = `${kind === "cost" ? "-" : "+"} ${currency.format(amount)}`;
+        popStage.appendChild(pop);
+        setTimeout(() => pop.remove(), 1200);
+      }
+    }
+
+    function animateButton(button) {
+      button.classList.remove("burst");
+      void button.offsetWidth;
+      button.classList.add("burst");
+      setTimeout(() => button.classList.remove("burst"), 540);
+    }
+
+    function renderAll() {
+      saveState();
+      renderProductSelect();
+      renderSummary();
+      renderProductCards();
+      renderSalesList();
+      renderChart();
+      renderProductEditor();
+      renderGoals();
+      renderExpensesList();
+      renderProductionList();
+    }
+
+    function switchTab(tabName) {
+      document.querySelectorAll("[data-tab]").forEach(button => {
+        button.classList.toggle("active", button.dataset.tab === tabName);
+      });
+      document.querySelectorAll(".view").forEach(view => view.classList.remove("active"));
+      document.querySelector(`#${tabName}View`).classList.add("active");
+      renderChart();
+    }
+
+    saleForm.addEventListener("submit", event => {
+      event.preventDefault();
+      animateButton(document.querySelector("#saleSubmit"));
+      const product = getProduct(saleProduct.value);
+      const qty = Math.max(1, Math.round(toNumber(document.querySelector("#saleQty").value)));
+      const sale = { id: crypto.randomUUID(), productId: product.id, qty, date: saleDate.value };
+      state.sales.push(sale);
+      lastSaleId = sale.id;
+      showToast("sale", "Venda docinha registrada", `${qty}x ${product.name} em ${formatDate(sale.date)}`, qty * toNumber(product.price));
+      saleForm.reset();
+      saleDate.valueAsDate = new Date();
+      renderAll();
+    });
+
+    expenseForm.addEventListener("submit", event => {
+      event.preventDefault();
+      animateButton(document.querySelector("#expenseSubmit"));
+      const amount = toNumber(document.querySelector("#expenseAmount").value);
+      const expense = {
+        id: crypto.randomUUID(),
+        description: document.querySelector("#expenseDescription").value.trim(),
+        amount,
+        date: expenseDate.value
+      };
+      state.expenses.push(expense);
+      showToast("cost", "Custo registrado", `${expense.description} em ${formatDate(expense.date)}`, amount);
+      expenseForm.reset();
+      expenseDate.valueAsDate = new Date();
+      renderAll();
+    });
+
+    productionForm.addEventListener("submit", event => {
+      event.preventDefault();
+      animateButton(document.querySelector("#productionSubmit"));
+      const product = getProduct(productionProduct.value);
+      const qty = Math.max(1, Math.round(toNumber(productionQty.value)));
+      const production = {
+        id: crypto.randomUUID(),
+        productId: product.id,
+        qty,
+        date: productionDate.value
+      };
+      const math = getProductionMath(production);
+      state.productions.push(production);
+      showToast("sale", "Produção registrada", `${qty}x ${product.name} | retorno previsto ${currency.format(math.expectedRevenue)}`, math.expectedRevenue);
+      productionForm.reset();
+      productionDate.valueAsDate = new Date();
+      renderAll();
+    });
+
+    document.addEventListener("click", event => {
+      const tab = event.target.closest("[data-tab]");
+      if (tab) {
+        animateButton(tab);
+        switchTab(tab.dataset.tab);
+        return;
+      }
+
+      const removeSale = event.target.closest("[data-remove-sale]");
+      if (removeSale) {
+        animateButton(removeSale);
+        state.sales = state.sales.filter(sale => sale.id !== removeSale.dataset.removeSale);
+        renderAll();
+        return;
+      }
+
+      const removeExpense = event.target.closest("[data-remove-expense]");
+      if (removeExpense) {
+        animateButton(removeExpense);
+        state.expenses = state.expenses.filter(expense => expense.id !== removeExpense.dataset.removeExpense);
+        renderAll();
+        return;
+      }
+
+      const removeProduction = event.target.closest("[data-remove-production]");
+      if (removeProduction) {
+        animateButton(removeProduction);
+        state.productions = state.productions.filter(production => production.id !== removeProduction.dataset.removeProduction);
+        renderAll();
+        return;
+      }
+
+      const removeProduct = event.target.closest("[data-remove-product]");
+      if (removeProduct) {
+        animateButton(removeProduct);
+        if (state.products.length <= 1) return;
+        const productId = removeProduct.dataset.removeProduct;
+        state.products = state.products.filter(product => product.id !== productId);
+        state.sales = state.sales.filter(sale => sale.productId !== productId);
+        state.productions = state.productions.filter(production => production.productId !== productId);
+        renderAll();
+      }
+    });
+
+    document.querySelector("#productEditor").addEventListener("input", event => {
+      const input = event.target.closest("[data-edit]");
+      if (!input) return;
+      const row = input.closest("[data-product]");
+      const product = getProduct(row.dataset.product);
+      const field = input.dataset.edit;
+      product[field] = field === "name" ? input.value : toNumber(input.value);
+      renderProductSelect();
+      renderSummary();
+      renderProductCards();
+      renderChart();
+      renderGoals();
+      saveState();
+    });
+
+    document.querySelector("#addProductBtn").addEventListener("click", event => {
+      animateButton(event.currentTarget);
+      state.products.push({ id: `produto-${Date.now()}`, name: "Novo doce", price: 0, cost: 0, goal: 10, type: "custom" });
+      renderAll();
+      showToast("sale", "Novo doce criado", "Edite o nome, preço, custo e meta.", 0);
+    });
+
+    [chartMode, chartGroup].forEach(input => input.addEventListener("change", renderChart));
+    [startDate, endDate].forEach(input => input.addEventListener("change", renderChart));
+    [productionProduct, productionQty].forEach(input => input.addEventListener("input", updateProductionPreview));
+    productionProduct.addEventListener("change", updateProductionPreview);
+
+    renderAll();
+  </script>
+</body>
+</html>
